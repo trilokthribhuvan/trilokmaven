@@ -13,7 +13,7 @@ jobs:
           curl -X POST \
             -H "Content-Type: application/json" \
             -d '{
-              "message_type":"CRITICAL",
+              "message_type":"ACKNOWLEDGEMENT",
               "entity_id":"${{ github.run_id }}",
               "entity_display_name":"${{ github.workflow }}",
               "state_message":"GitHub Push Triggered",
