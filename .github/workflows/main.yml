@@ -1,54 +1,22 @@
-name: Splunk On-Call Incident Lifecycle
+name: Notify Splunk On-Call
 
 on:
-  workflow_dispatch:
+  push:
 
 jobs:
-  lifecycle:
+  notify:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Trigger Incident
+      - name: Send alert to Splunk On-Call
         run: |
           curl -X POST \
             -H "Content-Type: application/json" \
             -d '{
               "message_type":"CRITICAL",
-              "entity_id":"demo-incident-001",
-              "entity_display_name":"GitHub Demo Incident",
-              "state_message":"Incident Triggered",
+              "entity_id":"${{ github.run_id }}",
+              "entity_display_name":"${{ github.workflow }}",
+              "state_message":"GitHub Push Triggered",
               "monitoring_tool":"GitHub"
             }' \
-            "https://alert.victorops.com/integrations/generic/20131114/alert/YOUR_API_KEY/BETA"
-
-      - name: Wait 30 Seconds
-        run: sleep 30
-
-      - name: Acknowledge Incident
-        run: |
-          curl -X POST \
-            -H "Content-Type: application/json" \
-            -d '{
-              "message_type":"ACKNOWLEDGEMENT",
-              "entity_id":"demo-incident-001",
-              "entity_display_name":"GitHub Demo Incident",
-              "state_message":"Incident Acknowledged",
-              "monitoring_tool":"GitHub"
-            }' \
-            "https://alert.victorops.com/integrations/generic/20131114/alert/YOUR_API_KEY/BETA"
-
-      - name: Wait 30 Seconds
-        run: sleep 30
-
-      - name: Resolve Incident
-        run: |
-          curl -X POST \
-            -H "Content-Type: application/json" \
-            -d '{
-              "message_type":"RECOVERY",
-              "entity_id":"demo-incident-001",
-              "entity_display_name":"GitHub Demo Incident",
-              "state_message":"Incident Resolved",
-              "monitoring_tool":"GitHub"
-            }' \
-            "https://alert.victorops.com/integrations/generic/20131114/alert/YOUR_API_KEY/BETA"
+            "https://alert.victorops.com/integrations/generic/20131114/alert/b9e23fe8-b73a-4bfc-99f3-01e4cee9cfd9/BETA"
