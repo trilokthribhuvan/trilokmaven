@@ -1,14 +1,14 @@
-name: Notify Splunk On-Call
+name: Acknowledge Splunk On-Call
 
 on:
-  push:
+  workflow_dispatch:
 
 jobs:
-  notify:
+  acknowledge:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Send alert to Splunk On-Call
+      - name: Acknowledge Incident
         run: |
           curl -X POST \
             -H "Content-Type: application/json" \
@@ -16,7 +16,7 @@ jobs:
               "message_type":"ACKNOWLEDGEMENT",
               "entity_id":"${{ github.run_id }}",
               "entity_display_name":"${{ github.workflow }}",
-              "state_message":"GitHub Push Triggered",
+              "state_message":"Acknowledged from GitHub",
               "monitoring_tool":"GitHub"
             }' \
             "https://alert.victorops.com/integrations/generic/20131114/alert/b9e23fe8-b73a-4bfc-99f3-01e4cee9cfd9/BETA"
